@@ -19,6 +19,8 @@
     <a href="#problem">The problem</a>
     <a href="#how">How it works</a>
     <a href="#demo">Demo</a>
+    <a href="#sim">Truck sim</a>
+    <a href="#photo">Photo AI</a>
     <a href="#future">What's next</a>
   </nav>
 </header>
@@ -164,6 +166,88 @@
     </div>
   </section>
 
+  <!-- TRUCK SIMULATION -->
+  <section id="sim" class="section alt">
+    <p class="eyebrow">Simulation</p>
+    <h2>Send the truck before the storm</h2>
+    <p class="section-lede">A storm arrives in 50 minutes. Any storm drain still covered in leaves when it hits will flood. Run a normal fixed route, then a route planned by Leaf Patrol AI that goes to the worst spots first, and compare.</p>
+
+    <div class="sim">
+      <div class="sim-map-wrap">
+        <svg id="simMap" viewBox="0 0 600 420" role="img" aria-label="Simulated map of a truck clearing leaves"></svg>
+        <div class="storm-banner" id="stormBanner">🌧 Storm in 0:50</div>
+      </div>
+
+      <aside class="sim-panel">
+        <div class="sim-buttons">
+          <button class="btn ghost" data-mode="fixed">▶ Fixed route</button>
+          <button class="btn primary" data-mode="ai">▶ AI priority route</button>
+        </div>
+        <div class="sim-row">
+          <span>Speed</span>
+          <div class="seg" id="simSpeed">
+            <button data-s="1">1×</button><button data-s="3" class="on">3×</button><button data-s="8">8×</button>
+          </div>
+          <button class="text-btn" id="simNew">🎲 New leaves</button>
+        </div>
+
+        <div class="stats">
+          <div><small>Clock</small><b id="stClock">0:00</b></div>
+          <div><small>Spots cleared</small><b id="stCleared">0 / 12</b></div>
+          <div><small>Flooded drains</small><b id="stFlooded">0</b></div>
+          <div><small>Miles driven</small><b id="stMiles">0.0</b></div>
+        </div>
+
+        <table class="results">
+          <thead><tr><th>Route</th><th>Worst spots cleared by</th><th>Flooded drains</th><th>Miles</th></tr></thead>
+          <tbody id="simResults"></tbody>
+        </table>
+
+        <div class="sim-key">
+          <span><i class="dot high"></i>High (covered drain)</span>
+          <span><i class="dot med"></i>Medium</span>
+          <span><i class="dot low"></i>Low</span>
+        </div>
+      </aside>
+    </div>
+    <p class="note">Schematic map, not to scale. The truck drives about 12 mph and needs 7, 4 or 2 minutes to clear a high, medium or low spot.</p>
+  </section>
+
+  <!-- PHOTO DETECTION -->
+  <section id="photo" class="section">
+    <p class="eyebrow">Photo detection</p>
+    <h2>Find leaf piles in a picture</h2>
+    <p class="section-lede">Choose a sample aerial image, or upload your own photo of a street. The detector marks the areas covered in fallen leaves and rates how serious it is. <em>Your photo stays on your device; nothing is uploaded.</em></p>
+
+    <div class="detect">
+      <div class="det-stage" id="detStage">
+        <canvas id="detCanvas" width="640" height="420" aria-label="Image with detected leaf piles"></canvas>
+        <div class="drop-hint">Drop a photo to scan it</div>
+      </div>
+
+      <aside class="det-panel">
+        <div>
+          <b class="label">Sample aerial images</b>
+          <div class="chips" id="detSamples">
+            <button data-sample="0" class="on">Curb piles</button>
+            <button data-sample="1">Blocked drain</button>
+            <button data-sample="2">Clear street</button>
+          </div>
+        </div>
+        <label class="btn primary upload">📷 Upload or take a photo
+          <input type="file" id="detFile" accept="image/*" hidden>
+        </label>
+        <label class="slider">
+          <span>Sensitivity</span>
+          <input type="range" id="detSens" min="10" max="60" value="40">
+        </label>
+        <label class="check"><input type="checkbox" id="detShow" checked> Show detections</label>
+        <div class="det-result" id="detResult"></div>
+      </aside>
+    </div>
+    <p class="note">How this demo works: it splits the picture into small squares and checks how much of each one is autumn-leaf colored (orange, yellow, red or brown). Squares that are mostly leaves are grouped into piles. Things like red cars or brick can fool it. The full Leaf Patrol AI would use a model trained on real satellite images. The sample images are computer-drawn for this demo.</p>
+  </section>
+
   <!-- IMPACT -->
   <section class="section alt">
     <p class="eyebrow">Our goal</p>
@@ -219,5 +303,7 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="sim.js"></script>
+<script src="detect.js"></script>
 </body>
 </html>
