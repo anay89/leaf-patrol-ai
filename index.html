@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf Patrol AI — Safer, cleaner streets for Livingston</title>
+<meta name="description" content="Leaf Patrol AI uses satellite imagery and artificial intelligence to find leaf buildup on Livingston's roads and storm drains, so it can be cleared before it becomes a hazard.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="logo">🍂</span> Leaf Patrol <b>AI</b></a>
+  <nav>
+    <a href="#problem">The problem</a>
+    <a href="#how">How it works</a>
+    <a href="#demo">Demo</a>
+    <a href="#future">What's next</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Livingston, New Jersey</p>
+      <h1>We're not just collecting leaves.<br><span>We're using AI to protect our community.</span></h1>
+      <p class="lede">Leaf Patrol AI uses satellite imagery and artificial intelligence to find where leaves are piling up on roads and over storm drains, so the town can clear them before they cause accidents or flooding.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#demo">See the demo</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sat">
+        <div class="scan"></div>
+        <span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span>
+      </div>
+      <div class="alert-chip">
+        <b>⚠ High leaf buildup</b>
+        <small>Storm drain blocked · alert sent to DPW</small>
+      </div>
+    </div>
+    <div class="falling" aria-hidden="true"></div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="section">
+    <p class="eyebrow">The problem</p>
+    <h2>Fallen leaves are more than a seasonal inconvenience</h2>
+    <p class="section-lede">When leaves pile up on our streets, they create real risks for drivers, cyclists, pedestrians, homes and our local waterways.</p>
+    <div class="cards four">
+      <article class="card">
+        <div class="icon">🛣️</div>
+        <h3>Narrower roads</h3>
+        <p>Piles along the sides of roads reduce usable driving space, leaving drivers less room to maneuver.</p>
+      </article>
+      <article class="card">
+        <div class="icon">💧</div>
+        <h3>Slippery surfaces</h3>
+        <p>Wet leaves reduce tire traction, making it harder to brake and turn safely, for cars, bikes and people on foot.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🌧️</div>
+        <h3>Flooding</h3>
+        <p>Leaves over storm drains stop rainwater from draining, raising the risk of flooding on roads, sidewalks and near homes.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🐟</div>
+        <h3>Water pollution</h3>
+        <p>Leaves that wash into stormwater systems end up in nearby waterways, contributing to environmental pollution.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="section alt">
+    <p class="eyebrow">How it works</p>
+    <h2>From space to the street in four steps</h2>
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <h3>Satellite imagery</h3>
+        <p>We collect up-to-date satellite images covering the roads and storm drains across Livingston.</p>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <h3>AI detection</h3>
+        <p>Our AI model scans each image and flags areas with significant leaf accumulation, rating how severe each one is.</p>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <h3>Instant alert</h3>
+        <p>Our custom-built app sends an alert with the exact location and severity, so nobody has to drive around looking.</p>
+      </li>
+      <li>
+        <span class="num">4</span>
+        <h3>Truck dispatched</h3>
+        <p>The town notifies the Department of Public Works, which sends a municipal truck to the spots that need it most.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- DEMO -->
+  <section id="demo" class="section">
+    <p class="eyebrow">Try it</p>
+    <h2>What an alert looks like</h2>
+    <p class="section-lede">Click a hotspot on the map or an alert in the list. <em>This is a demo with sample data, not live detections.</em></p>
+
+    <div class="demo">
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 600 420" role="img" aria-label="Sample map of Livingston streets with leaf hotspots">
+          <rect width="600" height="420" fill="#e9efe3"/>
+          <!-- parks / trees -->
+          <g fill="#c9dbb8">
+            <ellipse cx="110" cy="90" rx="70" ry="45"/>
+            <ellipse cx="480" cy="330" rx="85" ry="55"/>
+            <ellipse cx="470" cy="80" rx="50" ry="35"/>
+          </g>
+          <!-- streets -->
+          <g stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none">
+            <path d="M0 210 L600 200"/>
+            <path d="M300 0 L290 420"/>
+            <path d="M40 0 Q160 220 120 420"/>
+            <path d="M0 330 L600 120"/>
+            <path d="M380 0 L560 420"/>
+          </g>
+          <g stroke="#d8ddd0" stroke-width="1" fill="none">
+            <path d="M0 210 L600 200"/>
+            <path d="M300 0 L290 420"/>
+            <path d="M40 0 Q160 220 120 420"/>
+            <path d="M0 330 L600 120"/>
+            <path d="M380 0 L560 420"/>
+          </g>
+          <g class="street-labels" font-size="11" fill="#6c7566">
+            <text x="430" y="196">Livingston Ave</text>
+            <text x="306" y="30">S. Orange Ave</text>
+            <text x="20" y="318" transform="rotate(-19 20 318)">Northfield Rd</text>
+            <text x="150" y="400">Hillside Ave</text>
+            <text x="470" y="30">Walnut St</text>
+          </g>
+          <g id="hotspots"></g>
+        </svg>
+        <div class="legend">
+          <span><i class="dot high"></i>High</span>
+          <span><i class="dot med"></i>Medium</span>
+          <span><i class="dot low"></i>Low</span>
+        </div>
+      </div>
+
+      <aside class="feed">
+        <div class="feed-head">
+          <b>Leaf Patrol alerts</b>
+          <span class="live">Sample data</span>
+        </div>
+        <ul id="alerts"></ul>
+        <div id="detail" class="detail" hidden></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="section alt">
+    <p class="eyebrow">Our goal</p>
+    <h2>Find problems before they become hazards</h2>
+    <div class="cards three">
+      <article class="card stat">
+        <b>Cleaner</b>
+        <p>Leaves get picked up where they actually are, instead of on a fixed route.</p>
+      </article>
+      <article class="card stat">
+        <b>Safer</b>
+        <p>Blocked drains and slick roads are found early, before someone gets hurt or a street floods.</p>
+      </article>
+      <article class="card stat">
+        <b>More efficient</b>
+        <p>Trucks go to the worst spots first, saving the town time and fuel.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FUTURE -->
+  <section id="future" class="section">
+    <p class="eyebrow">What's next</p>
+    <h2>The same idea works for more than leaves</h2>
+    <div class="cards three">
+      <article class="card">
+        <div class="icon">❄️</div>
+        <h3>Snow accumulation</h3>
+        <p>Spot streets and sidewalks that still need plowing after a storm.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🕳️</div>
+        <h3>Potholes</h3>
+        <p>Find road damage early so it can be repaired before it damages cars.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🚧</div>
+        <h3>Other safety concerns</h3>
+        <p>Fallen branches, blocked sidewalks and other hazards around town.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>Making Livingston cleaner, safer and smarter.</h2>
+    <p>Leaf Patrol AI: protecting our community, one street at a time.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>🍂 Leaf Patrol AI</span>
+  <span>A student project for Livingston, NJ. Not an official Township of Livingston website.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
